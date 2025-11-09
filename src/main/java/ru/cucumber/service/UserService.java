@@ -3,6 +3,7 @@ package ru.cucumber.service;
 import ru.cucumber.dto.ReqResUserResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
@@ -11,15 +12,16 @@ import org.springframework.web.client.RestTemplate;
 @RequiredArgsConstructor
 public class UserService {
 
-    private static final String REQ_RES_API_URL = "https://reqres.in/api/users";
+    @Value("${external.api.url:https://reqres.in/api/users}")
+    private String apiUrl;
 
     private final RestTemplate restTemplate;
 
     public ReqResUserResponse getUsersInfo() {
-        log.info("Выполнение запроса к внешнему API: {}", REQ_RES_API_URL);
+        log.info("Выполнение запроса к внешнему API: {}", apiUrl);
 
         try {
-            ReqResUserResponse response = restTemplate.getForObject(REQ_RES_API_URL, ReqResUserResponse.class);
+            ReqResUserResponse response = restTemplate.getForObject(apiUrl, ReqResUserResponse.class);
             log.info("Успешно получены данные: {}", response);
             return response;
         } catch (Exception e) {
